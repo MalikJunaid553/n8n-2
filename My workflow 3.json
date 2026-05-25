@@ -1,0 +1,80 @@
+{
+  "name": "My workflow 3",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "385bd79e-1710-4b2a-a7d3-cc8cbb982efa",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "swBUJ1M1uvaQ9SB0",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "reply",
+        "messageId": "={{ $json.id }}",
+        "message": "Thanks for your email.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "cdc34383-12b1-4b16-95f3-2bed2ed7a51d",
+      "name": "Reply to a message",
+      "webhookId": "efa5d66c-f486-4bb5-9d77-748379887287",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "swBUJ1M1uvaQ9SB0",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Reply to a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "ae270d23-a26e-422f-a4ae-f77185fa6a9c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "aec6b12c4c5f2f3aa5ca224f1a69ab9372762bc333ee63f720d716c8c9d2df89"
+  },
+  "id": "1sd608tdz8iwXliB",
+  "tags": []
+}
